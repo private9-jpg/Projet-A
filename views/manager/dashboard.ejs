@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Manager - App Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">Dashboard App</div>
+    <div class="nav-links">
+      <span class="nav-user">Bonjour, <%= user ? user.name : '' %> (<%= user ? user.role : '' %>)</span>
+      <a href="/manager/dashboard" class="nav-link">Dashboard</a>
+      <a href="/auth/logout" class="nav-link nav-link-danger">Déconnexion</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="dashboard-header manager-header">
+      <h1>Dashboard Manager</h1>
+      <p>Gestion de l'équipe et statistiques</p>
+    </div>
+
+    <% if (typeof success_msg !== 'undefined' && success_msg.length > 0) { %>
+      <% success_msg.forEach(msg => { %>
+        <div class="alert alert-success"><%= msg %></div>
+      <% }) %>
+    <% } %>
+
+    <% if (typeof error_msg !== 'undefined' && error_msg.length > 0) { %>
+      <% error_msg.forEach(msg => { %>
+        <div class="alert alert-error"><%= msg %></div>
+      <% }) %>
+    <% } %>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-total">
+        <h3>Total Équipe</h3>
+        <p class="stat-number"><%= stats.total %></p>
+      </div>
+      <div class="stat-card stat-manager">
+        <h3>Managers</h3>
+        <p class="stat-number"><%= stats.manager %></p>
+      </div>
+      <div class="stat-card stat-member">
+        <h3>Membres</h3>
+        <p class="stat-number"><%= stats.member %></p>
+      </div>
+    </div>
+
+    <div class="table-section">
+      <h2>Mon équipe</h2>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Rôle</th>
+              <th>Inscrit le</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% team.forEach(member => { %>
+              <tr>
+                <td><%= member.id %></td>
+                <td><%= member.name %></td>
+                <td><%= member.email %></td>
+                <td><span class="badge badge-<%= member.role %>"><%= member.role %></span></td>
+                <td><%= new Date(member.created_at).toLocaleDateString('fr-FR') %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
